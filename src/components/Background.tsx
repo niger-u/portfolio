@@ -15,7 +15,7 @@ export const Background: React.FC = () => (
             {EDUCATION.awards.map((award) => (
               <li key={award.place}>
                 <strong>{award.place}</strong>
-                {award.what}
+                {award.what || null}
               </li>
             ))}
           </ul>

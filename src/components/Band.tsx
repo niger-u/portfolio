@@ -17,24 +17,22 @@ export const Band: React.FC<BandProps> = ({ entry, groupTitle }) => {
         {groupTitle && <h2 className="group-title">{groupTitle}</h2>}
 
         <div className="band-grid">
-          <p className="figure">
-            {entry.figure ? (
+          {typeof entry.figure === 'string' ? (
+            <p className="figure">
               <span className="figure-value">{entry.figure}</span>
-            ) : (
-              <span className="figure-value figure-covered" aria-hidden="true">
-                STEALTH
-              </span>
-            )}
-            <span className="figure-label">{entry.figureLabel}</span>
-          </p>
+              <span className="figure-label">{entry.figureLabel}</span>
+            </p>
+          ) : (
+            <img className="figure-image" loading="lazy" {...entry.figure} />
+          )}
 
           <div className="band-body">
             <div className="band-heading">
               <div>
-                <h3>{entry.name ?? 'Consumer startup, unnamed'}</h3>
+                <h3>{entry.name}</h3>
                 <p className="band-role">
                   {entry.role}
-                  <span>{entry.dates}</span>
+                  {entry.dates && <span>{entry.dates}</span>}
                 </p>
               </div>
               {entry.logo && <img src={entry.logo} alt="" width={72} height={72} loading="lazy" />}
@@ -42,38 +40,43 @@ export const Band: React.FC<BandProps> = ({ entry, groupTitle }) => {
             <p className="band-summary">{entry.summary}</p>
 
             <div className="band-actions">
-              <button
-                type="button"
-                className="text-button"
-                aria-expanded={open}
-                aria-controls={detailsId}
-                onClick={() => setOpen((value) => !value)}
-              >
-                {open ? 'Hide details' : 'Show details'}
-                <span className="sr-only"> for {entry.name ?? 'the stealth startup'}</span>
-              </button>
-              {entry.link && (
-                <a
+              {entry.details && (
+                <button
+                  type="button"
                   className="text-button"
-                  href={entry.link.href}
+                  aria-expanded={open}
+                  aria-controls={detailsId}
+                  onClick={() => setOpen((value) => !value)}
+                >
+                  {open ? 'Hide details' : 'Show details'}
+                  <span className="sr-only"> for {entry.name}</span>
+                </button>
+              )}
+              {entry.links?.map((link) => (
+                <a
+                  key={link.href}
+                  className="text-button"
+                  href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {entry.link.label}
+                  {link.label}
                 </a>
-              )}
+              ))}
             </div>
 
-            <div id={detailsId} className={open ? 'details is-open' : 'details'} inert={!open}>
-              <div className="details-inner">
-                <ul>
-                  {entry.details.map((detail) => (
-                    <li key={detail}>{detail}</li>
-                  ))}
-                </ul>
-                <p className="details-tools">{entry.tools.join(', ')}</p>
+            {entry.details && (
+              <div id={detailsId} className={open ? 'details is-open' : 'details'} inert={!open}>
+                <div className="details-inner">
+                  <ul>
+                    {entry.details.map((detail) => (
+                      <li key={detail}>{detail}</li>
+                    ))}
+                  </ul>
+                  {entry.tools && <p className="details-tools">{entry.tools.join(', ')}</p>}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

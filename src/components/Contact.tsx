@@ -38,6 +38,14 @@ export const Contact: React.FC = () => {
           <button type="button" className="text-button" onClick={copyEmail}>
             <span aria-live="polite">{COPY_TEXT[copy]}</span>
           </button>
+          <a
+            className="text-button"
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
           <a className="text-button" href={PROFILE.phoneHref}>
             {PROFILE.phone}
           </a>

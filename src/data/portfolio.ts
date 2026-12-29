@@ -1,17 +1,16 @@
 export interface Entry {
   id: string;
-  /** Organisation or project name. Omitted when it can't be made public. */
-  name?: string;
+  name: string;
   role: string;
-  dates: string;
-  /** The one result worth showing at full size, and what it measures. */
-  figure?: string;
-  figureLabel: string;
+  dates?: string;
+  /** The one thing worth showing at full size: a result, or a picture of the work. */
+  figure: string | { src: string; alt: string; width: number; height: number };
+  figureLabel?: string;
   summary: string;
-  details: string[];
-  tools: string[];
+  details?: string[];
+  tools?: string[];
   logo?: string;
-  link?: { href: string; label: string };
+  links?: { href: string; label: string }[];
   /** Gives the entry the oversized layout. */
   feature?: boolean;
 }
@@ -28,6 +27,7 @@ export const PROFILE = {
   phone: '+91 97492 52757',
   phoneHref: 'tel:+919749252757',
   location: 'Kolkata, West Bengal',
+  linkedin: 'https://www.linkedin.com/in/harshfalsegenius/',
 };
 
 export const GROUPS: Group[] = [
@@ -36,53 +36,88 @@ export const GROUPS: Group[] = [
     title: 'Work',
     entries: [
       {
-        id: 'stealth',
-        role: 'Founding team',
-        dates: '2026 to now',
-        figureLabel: 'so the name stays covered',
+        id: 'atlas',
+        name: 'Atlas',
+        role: 'Founding growth intern',
+        dates: 'November 2026 to now',
+        figure: '9K+',
+        figureLabel: 'stars on GitHub',
         summary:
-          'A consumer product, built from zero. I work on early distribution, quick prototypes and how people actually use the thing.',
+          'An open-source dev tool that records what every coding agent did and links it to the commits it made. I work on getting it in front of developers.',
         details: [
-          'Designing and engineering the first version of the product.',
-          'Reworking early prototypes after closed feedback sessions with users.',
-          'Heads down building. Ask me and I’ll talk through the architecture and roadmap.',
+          'Drive go-to-market and acquisition through LinkedIn outreach and short-form video.',
+          'Turn open-source attention into real use through 5+ hackathon sponsorships and developer partnerships.',
         ],
-        tools: ['Zero to one', 'consumer tech', 'distribution loops', 'fast prototyping'],
+        tools: ['Go-to-market', 'LinkedIn outreach', 'short-form video', 'developer partnerships'],
+        logo: './atlas-logo.png',
+        links: [
+          { href: 'https://www.tryatlas.cc/', label: 'Atlas website' },
+          { href: 'https://github.com/tryatlas/atlas', label: 'Atlas on GitHub' },
+        ],
+      },
+      {
+        id: 'chyral',
+        name: 'Chyral',
+        role: 'Had a hand in the design',
+        figure: {
+          src: './chyral.webp',
+          alt: 'The Chyral home page: “Hand it to a bot”, with furry, brightly colored bots on a grassy hill',
+          width: 1200,
+          height: 630,
+        },
+        summary:
+          'Free personal AI bots for everyday jobs, like reminders, receipts and research. It started under Atlas and is now a completely separate project.',
+        links: [{ href: 'https://chyral.ai/', label: 'Chyral website' }],
+      },
+      {
+        id: 'iim',
+        name: 'IIM Tiruchirappalli',
+        role: 'Research intern, supply chain and data',
+        dates: 'November 2026 to now',
+        figure: '3K+',
+        figureLabel: 'lines of Python in one pipeline',
+        summary:
+          'Built the pipeline that pulls clean data out of messy SEBI filings, for a paper on supply chain resilience.',
+        details: [
+          'Wrote a 3,000+ line extraction pipeline with PyMuPDF and regex to scrape and clean unstructured filings.',
+          'Co-developing a research paper on supply chain resilience across Indian aerospace and defense firms.',
+        ],
+        tools: ['Python', 'PyMuPDF', 'regex', 'research'],
+      },
+      {
+        id: 'iit',
+        name: 'IIT Roorkee and IIT Kanpur',
+        role: 'Research intern, product strategy and go-to-market',
+        dates: 'June to July 2026',
+        figure: '5+',
+        figureLabel: 'vendors managed in Delhi',
+        summary:
+          'Worked out how to turn traditional Etikoppaka lacquer-wood craft into retail goods, and tested real demand at Karigari 5.0.',
+        details: [
+          'Developed the consumer commercialization strategy and the unit economics model behind it.',
+          'Managed 5+ Delhi vendors to map the supply chain logistics.',
+          'Checked live consumer demand at Karigari 5.0.',
+        ],
+        tools: ['Unit economics', 'vendor management', 'supply chain mapping', 'retail testing'],
+        logo: './iitr-logo.webp',
       },
       {
         id: 'hiredue',
         name: 'hireDue',
         role: 'Founder’s Office intern',
         dates: 'April to August 2026',
-        figure: '15%',
-        figureLabel: 'of cold outreach converted',
+        figure: '500+',
+        figureLabel: 'early sign-ups in two months',
         summary:
-          'Ran customer discovery with 400+ prospects, built the outreach that converted at 15%, and caught 20+ product bugs before the public launch.',
+          'Took the product to market from zero across 400+ target customer profiles, with outreach that got a 15% response rate.',
         details: [
-          'Researched and qualified 400+ targeted industry profiles.',
-          'Built the automated outreach sequences behind the 15% conversion rate.',
-          'Started the national campus ambassador program and onboarded 10 regional representatives.',
-          'Tested the product and worked through 20+ UX problems with the engineering team before rollout.',
+          'Secured 500+ early user registrations in the first two months.',
+          'Ran the outbound campaigns behind the 15% response rate.',
+          'Built a network of 10 campus ambassadors.',
+          'Logged 20+ UX fixes.',
         ],
-        tools: ['User discovery', 'cold outreach', 'product QA', 'growth operations'],
+        tools: ['Go-to-market', 'user discovery', 'cold outreach', 'product QA'],
         logo: './hiredue-logo.jpeg',
-      },
-      {
-        id: 'iit',
-        name: 'IIT Roorkee and IIT Kanpur',
-        role: 'Research intern, commercialization and go-to-market',
-        dates: 'June to July 2026',
-        figure: '5+',
-        figureLabel: 'artisan vendors brought on',
-        summary:
-          'Turned Etikoppaka lacquer-wood craft into premium board games, and got them placed in live retail at Karigari 5.0.',
-        details: [
-          'Worked out unit economics, pricing and manufacturing contracts with 5+ artisan vendors.',
-          'Ran consumer demand tests at Karigari 5.0 (KCC) to check appeal and pricing.',
-          'Wrote the rollout plan that connects craftspeople with modern retail.',
-        ],
-        tools: ['Market feasibility', 'unit economics', 'vendor negotiation', 'retail testing'],
-        logo: './iitr-logo.webp',
       },
     ],
   },
@@ -96,13 +131,13 @@ export const GROUPS: Group[] = [
         role: 'Creator',
         dates: '2026',
         figure: '93.75%',
-        figureLabel: 'optimal service level',
+        figureLabel: 'target service level',
         summary:
           'Works out how much stock to hold across 27 regions, using 100,000+ e-commerce records to weigh the cost of running out against the cost of storage.',
         details: [
-          'Cleaned and modeled 100,000+ transaction records across 70 product categories.',
-          'Used the Newsvendor formula to balance a 30% stockout penalty against a 2% holding cost.',
-          'Wrapped the SciPy reorder calculations in an interactive Streamlit app.',
+          'Processed 100,000+ e-commerce logs into weekly demand across 70+ product categories.',
+          'Used the Newsvendor model and SciPy Z-scores to set reorder points, balancing a 30% stockout penalty against a 2% holding cost.',
+          'Wrapped it all in an interactive Streamlit app.',
         ],
         tools: ['Python', 'SciPy', 'Pandas', 'Streamlit', 'Newsvendor model'],
       },
@@ -136,11 +171,11 @@ export const GROUPS: Group[] = [
         figure: '40K+',
         figureLabel: 'members, starting from none',
         summary:
-          'Co-founded a nationwide student learning community and grew it to 40,000+ members through study cohorts and students bringing in other students.',
+          'Co-founded a student learning community on Telegram and grew it to 40,000+ members through study cohorts and students bringing in other students.',
         details: [
-          'Grew the community to 40,000+ student members through organic channels.',
+          'Used data on what brought students in, and kept them, to guide the growth.',
           'Ran daily accountability challenges and group study sprints.',
-          'Mentored students to top national finishes, including AIR 16 and AIR 17 in JEE Mains 2026.',
+          'Mentored students who went on to top national finishes, including AIR 16 and AIR 17 in JEE Mains 2026.',
         ],
         tools: ['Community growth', 'cohort retention', 'peer mentorship'],
         logo: './unboxed-logo.jpeg',
@@ -149,52 +184,66 @@ export const GROUPS: Group[] = [
       {
         id: 'juds',
         name: 'JU Debating Society',
-        role: 'Treasurer and officer in charge',
+        role: 'Treasurer',
         dates: 'July 2025 to now',
         figure: '7',
         figureLabel: 'sponsors closed for JUMUN',
         summary:
-          'I look after the society’s money: budgets of more than ₹1,00,000, plus ₹30,000+ in brand sponsorship for JUMUN.',
+          'I look after the society’s money: budgets of up to ₹10,00,000, plus ₹30,000+ in brand sponsorship for JUMUN.',
         details: [
-          'Manage finances, budget allocation and compliance across the society.',
+          'Manage treasury operations and financial strategy across the society’s flagship events.',
           'Closed 7 brand sponsorships worth ₹30,000+ as officer in charge for JUMUN.',
           'Set up clear reconciliation, and vendor payouts tied to milestones.',
         ],
         tools: ['Treasury', 'sponsorship', 'financial modeling', 'event governance'],
         logo: './juds-logo.jpeg',
-        link: { href: 'https://www.instagram.com/judebatingsociety/', label: 'JUDS on Instagram' },
+        links: [{ href: 'https://www.instagram.com/judebatingsociety/', label: 'JUDS on Instagram' }],
       },
       {
         id: 'ieee',
         name: 'IEEE Jadavpur University',
-        role: 'Design and creative director',
+        role: 'Design and strategy lead',
         dates: 'March 2025 to now',
         figure: '15+',
-        figureLabel: 'tech events given a look',
+        figureLabel: 'flagship events',
         summary:
-          'I lead visual identity and campaigns for the student branch’s tech events, including DoubleSlash 4.0.',
+          'I work on design and co-manage campaigns for the student branch’s flagship events, including DoubleSlash 4.0.',
         details: [
-          'Led branding and digital campaigns for DoubleSlash 4.0 and 15+ student tech events.',
+          'Co-managed campaigns across 15+ flagship events, tracking digital metrics to raise attendance.',
           'Tested different creative angles to bring in sign-ups from other campuses in the region.',
           'Set shared design assets and brand guidelines for social channels and live stages.',
         ],
         tools: ['Creative direction', 'campaign design', 'event branding'],
         logo: './ieee-logo.jpeg',
-        link: { href: 'https://www.instagram.com/_ieeeju/', label: 'IEEE JU on Instagram' },
+        links: [{ href: 'https://www.instagram.com/_ieeeju/', label: 'IEEE JU on Instagram' }],
+      },
+      {
+        id: 'pukaar',
+        name: 'Pukaar Charitable Trust',
+        role: 'Educator',
+        dates: 'September 2026 to now',
+        figure: 'ENGLISH',
+        figureLabel: 'taught to rural students',
+        summary:
+          'Selected for a competitive fellowship to teach rural students spoken English and the basics of communication.',
       },
     ],
   },
 ];
 
 export const TOOLKIT = [
-  { title: 'Engineering', items: 'Python, Pandas, NumPy, SciPy, Docker, n8n, REST APIs, Streamlit' },
   {
-    title: 'Growth and product',
-    items: 'User discovery, cold outreach, unit economics, rapid prototyping, Figma',
+    title: 'Business and retail operations',
+    items: 'Go-to-market, demand forecasting, unit economics, vendor management, market research',
   },
   {
-    title: 'Finance and operations',
-    items: 'Treasury, sponsor negotiation, vendor contracts, event operations',
+    title: 'Data and programming',
+    items:
+      'Python (Pandas, NumPy, SciPy, PyMuPDF), statistical modeling, time-series analysis, ETL, NLP',
+  },
+  {
+    title: 'Tools',
+    items: 'Excel, Power BI, Streamlit, Docker, n8n, REST APIs, Figma',
   },
 ];
 
@@ -202,7 +251,8 @@ export const EDUCATION = {
   school: 'Jadavpur University',
   degree: 'B.E. in Chemical Engineering, 2024 to 2028',
   awards: [
-    { place: '2nd place, AICSSYC 2024', what: 'National Student Tech Congress startup pitch' },
+    { place: 'Zonal qualifier, AIU Anveshan 2026', what: '' },
+    { place: '2nd place, AICSSYC 2025', what: 'National Student Tech Congress startup pitch' },
     { place: '2nd place, SRIJAN 2025', what: 'Entropy technical competition' },
   ],
 };

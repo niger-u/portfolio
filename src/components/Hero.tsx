@@ -62,8 +62,8 @@ export const Hero: React.FC = () => {
 
       <div className="wrap hero-intro">
         <p>
-          I build consumer products and run the operations behind them. Right now that’s a startup I
-          can’t name yet, alongside chemical engineering at Jadavpur University.
+          I work on growth, product and operations. Right now that’s Atlas, an open-source dev tool,
+          alongside chemical engineering at Jadavpur University.
         </p>
         <div className="hero-actions">
           <a className="button" href="#work">
