@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { PROFILE } from '../data/portfolio';
+import { useSeen } from '../hooks';
+import { Rise } from './Rise';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
@@ -11,6 +13,7 @@ const COPY_TEXT: Record<CopyState, string> = {
 
 export const Contact: React.FC = () => {
   const [copy, setCopy] = useState<CopyState>('idle');
+  const [emailRef, emailSeen] = useSeen<HTMLAnchorElement>();
 
   useEffect(() => {
     if (copy === 'idle') return;
@@ -30,9 +33,15 @@ export const Contact: React.FC = () => {
   return (
     <footer id="contact" className="band band-contact">
       <div className="wrap">
-        <h2 className="group-title">Contact</h2>
-        <a className="email" href={`mailto:${PROFILE.email}`}>
-          {PROFILE.email}
+        <h2 className="group-title">
+          <Rise text="Contact" />
+        </h2>
+        <a
+          ref={emailRef}
+          className={emailSeen ? 'email is-ready' : 'email'}
+          href={`mailto:${PROFILE.email}`}
+        >
+          <span className="rise-letter">{PROFILE.email}</span>
         </a>
         <div className="contact-row">
           <button type="button" className="text-button" onClick={copyEmail}>

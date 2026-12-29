@@ -1,5 +1,7 @@
 import React, { useId, useState } from 'react';
 import type { Entry } from '../data/portfolio';
+import { useSeen } from '../hooks';
+import { Rise } from './Rise';
 
 interface BandProps {
   entry: Entry;
@@ -10,20 +12,27 @@ interface BandProps {
 export const Band: React.FC<BandProps> = ({ entry, groupTitle }) => {
   const [open, setOpen] = useState(false);
   const detailsId = useId();
+  const [imageRef, imageSeen] = useSeen<HTMLDivElement>();
 
   return (
     <article className={`band band-${entry.id}${entry.feature ? ' is-feature' : ''}`}>
       <div className="wrap">
-        {groupTitle && <h2 className="group-title">{groupTitle}</h2>}
+        {groupTitle && (
+          <h2 className="group-title">
+            <Rise text={groupTitle} />
+          </h2>
+        )}
 
         <div className="band-grid">
           {typeof entry.figure === 'string' ? (
             <p className="figure">
-              <span className="figure-value">{entry.figure}</span>
+              <Rise className="figure-value" text={entry.figure} />
               <span className="figure-label">{entry.figureLabel}</span>
             </p>
           ) : (
-            <img className="figure-image" loading="lazy" {...entry.figure} />
+            <div ref={imageRef} className={imageSeen ? 'figure-image is-ready' : 'figure-image'}>
+              <img {...entry.figure} />
+            </div>
           )}
 
           <div className="band-body">

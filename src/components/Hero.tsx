@@ -5,7 +5,6 @@ const DISPLAY_FONT = '1em "League Gothic Variable"';
 
 export const Hero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
 
   // Hold the name until its typeface is in, so the letters never rise in a fallback font.
@@ -25,13 +24,6 @@ export const Hero: React.FC = () => {
     videoRef.current?.play().catch(() => {});
   }, []);
 
-  const toggleVideo = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) video.play().catch(() => {});
-    else video.pause();
-  };
-
   let letter = 0;
 
   return (
@@ -47,8 +39,6 @@ export const Hero: React.FC = () => {
         preload="auto"
         aria-hidden="true"
         tabIndex={-1}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
       />
 
       <nav className="wrap nav" aria-label="Sections">
@@ -69,9 +59,6 @@ export const Hero: React.FC = () => {
           <a className="button" href="#work">
             See the work
           </a>
-          <button type="button" className="text-button" onClick={toggleVideo}>
-            {playing ? 'Pause video' : 'Play video'}
-          </button>
         </div>
       </div>
 
@@ -86,7 +73,7 @@ export const Hero: React.FC = () => {
                 {[...word].map((char, i) => (
                   <span
                     key={i}
-                    className="hero-letter"
+                    className="rise-letter"
                     style={{ '--i': letter++ } as React.CSSProperties}
                   >
                     {char}

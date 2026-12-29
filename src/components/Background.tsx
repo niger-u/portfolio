@@ -1,11 +1,12 @@
 import React from 'react';
 import { EDUCATION, TOOLKIT } from '../data/portfolio';
+import { Rise } from './Rise';
 
 export const Background: React.FC = () => (
   <section className="band band-background" aria-labelledby="background-title">
     <div className="wrap">
       <h2 id="background-title" className="group-title">
-        Background
+        <Rise text="Background" />
       </h2>
       <div className="background-grid">
         <div className="school">

@@ -30,6 +30,13 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/harshfalsegenius/',
 };
 
+/** What the music player switches to in each section, by section id. */
+export const TRACKS: Record<string, string> = {
+  work: 'spotify:track:4IO2X2YoXoUMv0M2rwomLC', // Long Time (Intro)
+  builds: 'spotify:track:08dz3ygXyFur6bL7Au8u8J', // Over
+  leadership: 'spotify:track:2cjhSZd6uZIrp4ddxvvBdn', // BACKR00MS
+};
+
 export const GROUPS: Group[] = [
   {
     id: 'work',

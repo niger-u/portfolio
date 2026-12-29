@@ -3,6 +3,7 @@ import { Background } from './components/Background';
 import { Band } from './components/Band';
 import { Contact } from './components/Contact';
 import { Hero } from './components/Hero';
+import { Player } from './components/Player';
 import { GROUPS } from './data/portfolio';
 
 export const App: React.FC = () => (
@@ -19,6 +20,7 @@ export const App: React.FC = () => (
       <Background />
     </main>
     <Contact />
+    <Player />
   </div>
 );
 
