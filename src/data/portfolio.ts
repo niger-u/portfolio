@@ -30,11 +30,29 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/harshfalsegenius/',
 };
 
+export interface Track {
+  uri: string;
+  title: string;
+  cover: string;
+}
+
 /** What the music player switches to in each section, by section id. */
-export const TRACKS: Record<string, string> = {
-  work: 'spotify:track:4IO2X2YoXoUMv0M2rwomLC', // Long Time (Intro)
-  builds: 'spotify:track:08dz3ygXyFur6bL7Au8u8J', // Over
-  leadership: 'spotify:track:2cjhSZd6uZIrp4ddxvvBdn', // BACKR00MS
+export const TRACKS: Record<string, Track> = {
+  work: {
+    uri: 'spotify:track:4IO2X2YoXoUMv0M2rwomLC',
+    title: 'Long Time',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a1e867d40e7bb29ced5c0194',
+  },
+  builds: {
+    uri: 'spotify:track:08dz3ygXyFur6bL7Au8u8J',
+    title: 'Over',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0298ea0e689c91f8fea726d9bb',
+  },
+  leadership: {
+    uri: 'spotify:track:2cjhSZd6uZIrp4ddxvvBdn',
+    title: 'Backr00ms',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026da4ec0bce9baf42436db10a',
+  },
 };
 
 export const GROUPS: Group[] = [

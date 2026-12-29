@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { TRACKS } from '../data/portfolio';
 
 interface PlaybackEvent {
@@ -10,8 +10,10 @@ interface SpotifyController {
   play(): void;
   playFromStart(): void;
   pause(): void;
+  resume(): void;
   destroy(): void;
   addListener(event: 'playback_update', callback: (event: PlaybackEvent) => void): void;
+  addListener(event: 'ready', callback: () => void): void;
 }
 
 interface SpotifyApi {
@@ -42,22 +44,34 @@ const loadApi = () =>
 
 const SECTIONS = Object.keys(TRACKS);
 
-/** Spotify's own player, switched to the track that belongs to the section on screen. */
-export const Player: React.FC = () => {
+const FIRST_CONTACT = ['pointermove', 'pointerdown', 'keydown', 'scroll'] as const;
+
+export interface PlayerHandle {
+  play(): void;
+}
+
+/**
+ * A pill that drives Spotify's embedded player and follows the section on screen.
+ * Spotify's own player stays visible beside it for as long as music is playing.
+ */
+export const Player: React.FC<{ ref?: React.Ref<PlayerHandle> }> = ({ ref }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<SpotifyController | null>(null);
-  const loadedRef = useRef(TRACKS[SECTIONS[0]]);
+  const loadedRef = useRef(TRACKS[SECTIONS[0]].uri);
   /** Whether the visitor has music on, which carries over when the track changes. */
   const wantsMusicRef = useRef(false);
+  const startedRef = useRef(false);
   const [section, setSection] = useState(SECTIONS[0]);
   const [pastHero, setPastHero] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [contacted, setContacted] = useState(false);
   const [ready, setReady] = useState(false);
-  const [open, setOpen] = useState(true);
+  const [playing, setPlaying] = useState(false);
+  const [asked, setAsked] = useState(false);
+  /** Set when the browser refused to start the music for us, so Spotify's own button is needed. */
+  const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      if (window.scrollY > 0) setScrolled(true);
       setPastHero(window.scrollY > window.innerHeight * 0.6);
       // The current section is the last one to have passed the middle of the screen.
       const middle = window.innerHeight / 2;
@@ -71,10 +85,19 @@ export const Player: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Nothing is requested from Spotify until the visitor starts scrolling.
+  // Nothing is requested from Spotify until the visitor does something on the page.
+  useEffect(() => {
+    if (contacted) return;
+    const onContact = () => setContacted(true);
+    for (const type of FIRST_CONTACT) window.addEventListener(type, onContact, { passive: true });
+    return () => {
+      for (const type of FIRST_CONTACT) window.removeEventListener(type, onContact);
+    };
+  }, [contacted]);
+
   useEffect(() => {
     const mount = mountRef.current;
-    if (!scrolled || !mount) return;
+    if (!contacted || !mount) return;
     let live = true;
     const slot = document.createElement('div');
     mount.append(slot);
@@ -93,10 +116,26 @@ export const Player: React.FC = () => {
               if (duration > 0 && position >= duration) {
                 // Loop, including the short previews that logged-out visitors get.
                 if (wantsMusicRef.current) controller.playFromStart();
-              } else if (!isPaused) wantsMusicRef.current = true;
-              else if (position > 0) wantsMusicRef.current = false;
+              } else if (!isPaused) {
+                // Spotify reports "playing" at zero while it is still loading, or being refused.
+                if (position === 0) return;
+                // Paused from the pill before the sound had started.
+                if (!wantsMusicRef.current) return controller.pause();
+                startedRef.current = true;
+                setPlaying(true);
+                setBlocked(false);
+              } else if (position > 0) {
+                wantsMusicRef.current = false;
+                setAsked(false);
+                setPlaying(false);
+              }
             });
-            setReady(true);
+            controller.addListener('ready', () => {
+              if (!live) return;
+              setReady(true);
+              // Play was pressed before Spotify had finished loading.
+              if (wantsMusicRef.current) controller.play();
+            });
           }
         );
       },
@@ -109,41 +148,77 @@ export const Player: React.FC = () => {
       controllerRef.current = null;
       mount.replaceChildren();
     };
-  }, [scrolled]);
+  }, [contacted]);
 
   // Wait for scrolling to settle, so jumping down the page doesn't load every track on the way.
   useEffect(() => {
     if (!ready) return;
     const timeout = window.setTimeout(() => {
       const controller = controllerRef.current;
-      const uri = TRACKS[section];
+      const { uri } = TRACKS[section];
       if (!controller || loadedRef.current === uri) return;
-      const keepPlaying = wantsMusicRef.current;
       loadedRef.current = uri;
+      startedRef.current = false;
       controller.loadUri(uri);
-      if (keepPlaying) controller.play();
+      if (wantsMusicRef.current) controller.play();
     }, 450);
     return () => window.clearTimeout(timeout);
   }, [section, ready]);
 
-  const toggle = () => {
-    if (open) controllerRef.current?.pause();
-    setOpen(!open);
+  useEffect(() => {
+    if (!ready || !asked || playing || blocked) return;
+    const timeout = window.setTimeout(() => setBlocked(true), 5000);
+    return () => window.clearTimeout(timeout);
+  }, [ready, asked, playing, blocked]);
+
+  const play = () => {
+    wantsMusicRef.current = true;
+    setAsked(true);
+    setBlocked(false);
+    if (!ready) return;
+    if (startedRef.current) controllerRef.current?.resume();
+    else controllerRef.current?.play();
   };
 
+  const pause = () => {
+    wantsMusicRef.current = false;
+    setAsked(false);
+    setBlocked(false);
+    setPlaying(false);
+    controllerRef.current?.pause();
+  };
+
+  useImperativeHandle(ref, () => ({ play }));
+
+  const track = TRACKS[section];
   const shown = ready && pastHero;
+  const embedShown = playing || blocked;
+  // Counts as on from the press, so it can be called off while the track is still loading.
+  const on = playing || (asked && !blocked);
 
   return (
     <aside
-      className={`player${shown ? ' is-shown' : ''}${open ? '' : ' is-closed'}`}
+      className={`player${shown ? ' is-shown' : ''}${playing ? ' is-playing' : ''}${
+        embedShown ? ' has-embed' : ''
+      }`}
       aria-label="Music"
       inert={!shown}
     >
-      <div ref={mountRef} className="player-embed" inert={!open} />
-      <button type="button" className="player-toggle" onClick={toggle}>
-        {open ? 'Hide' : 'Music'}
-        <span className="sr-only"> player</span>
-      </button>
+      <div className="pill">
+        <img className="pill-cover" src={track.cover} alt="" width={56} height={56} />
+        <span className="pill-title">{track.title}</span>
+        <button
+          type="button"
+          className="pill-button"
+          onClick={on ? pause : play}
+          aria-label={on ? 'Pause music' : 'Play music'}
+        >
+          <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor" aria-hidden="true">
+            {on ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 4.5v15l12-7.5z" />}
+          </svg>
+        </button>
+      </div>
+      <div ref={mountRef} className="player-embed" inert={!embedShown} />
     </aside>
   );
 };

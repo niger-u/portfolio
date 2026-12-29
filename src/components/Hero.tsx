@@ -3,7 +3,12 @@ import { GROUPS, PROFILE } from '../data/portfolio';
 
 const DISPLAY_FONT = '1em "League Gothic Variable"';
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  /** Called when the visitor enters through the main button, which starts the music. */
+  onEnter: () => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({ onEnter }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -52,13 +57,14 @@ export const Hero: React.FC = () => {
 
       <div className="wrap hero-intro">
         <p>
-          I work on growth, product and operations. Right now that’s Atlas, an open-source dev tool,
-          alongside chemical engineering at Jadavpur University.
+          I get people to show up. First 40,000+ students, now developers for Atlas, an{' '}
+          <span className="whitespace-nowrap">open-source</span> dev tool.
         </p>
         <div className="hero-actions">
-          <a className="button" href="#work">
+          <a className="button" href="#work" onClick={onEnter}>
             See the work
           </a>
+          <span>with music on</span>
         </div>
       </div>
 
