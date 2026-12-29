@@ -467,7 +467,7 @@ body {
 
 /* Leaves room under the last row for the music player. */
 .band-contact {
-  padding-bottom: 12.5rem;
+  padding-bottom: 7.5rem;
 }
 
 .band-contact .wrap {
@@ -499,115 +499,30 @@ body {
 }
 
 @media (min-width: 700px) {
-  .band-contact {
-    padding-bottom: 7.5rem;
-  }
-
   .contact-top {
     margin-left: auto;
   }
 }
 
-/* Music player */
+/* Music player: Spotify's embed, 80px tall with its own 12px corners. */
 
 .player {
-  --red: #ff3b2f;
-
   position: fixed;
   bottom: 1rem;
   left: 1rem;
   z-index: 10;
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-start;
-  gap: 0.5rem;
+  width: min(100vw - 2rem, 21rem);
+  height: 80px;
+  border-radius: 12px;
+  overflow: hidden;
   visibility: hidden;
-  transform: translateY(calc(100% + 2rem));
+  transform: translateY(calc(100% + 1rem));
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
-  pointer-events: none;
 }
 
 .player.is-shown {
   visibility: visible;
   transform: none;
-}
-
-.pill {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  padding: 0.5rem;
-  border-radius: 999px;
-  background: #000;
-  color: var(--red);
-  box-shadow:
-    0 0 0 1px rgb(255 59 47 / 0.35),
-    0 6px 24px rgb(255 59 47 / 0.22);
-  pointer-events: auto;
-}
-
-.pill-cover {
-  flex: none;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 50%;
-  background: #1a1a1a;
-}
-
-.pill-title {
-  font-weight: 600;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.pill-button {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.pill-button:hover {
-  border-color: var(--red);
-  background: var(--red);
-  color: #000;
-}
-
-/* Spotify's player is 80px tall with its own 12px corners. */
-.player-embed {
-  width: min(100vw - 2rem, 20rem);
-  height: 80px;
-  border-radius: 12px;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(1rem);
-  transition:
-    opacity 0.35s,
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0.35s;
-  pointer-events: auto;
-}
-
-.is-shown.has-embed .player-embed {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-
-@media (min-width: 700px) {
-  .player {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .player-embed {
-    transform: translateX(-1rem);
-  }
 }
 
 /* Motion: display type grows from its baseline, once, as it arrives. */
@@ -641,20 +556,6 @@ body {
   @keyframes rise {
     to {
       transform: scaleY(1);
-    }
-  }
-
-  .pill-cover {
-    animation: spin 4s linear infinite paused;
-  }
-
-  .is-playing .pill-cover {
-    animation-play-state: running;
-  }
-
-  @keyframes spin {
-    to {
-      transform: rotate(1turn);
     }
   }
 
@@ -703,8 +604,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .details,
-  .player,
-  .player-embed {
+  .player {
     transition: none;
   }
 }

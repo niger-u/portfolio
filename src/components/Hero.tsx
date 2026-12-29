@@ -24,9 +24,16 @@ export const Hero: React.FC<HeroProps> = ({ onEnter }) => {
     };
   }, []);
 
+  // Runs only while the hero is on screen, so it doesn't slow down the rest of the page.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    videoRef.current?.play().catch(() => {});
+    const video = videoRef.current;
+    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
   }, []);
 
   let letter = 0;
