@@ -1,70 +1,539 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --font-display: 'Inter Tight', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+/*
+  The palette is sampled from the hero footage: true black, then the petrol fog
+  behind the figures, getting lighter with every band until the page is nearly white.
+*/
+:root {
+  --black: #000;
+  --fog-1: #071519;
+  --fog-2: #0c242c;
+  --fog-3: #133844;
+  --fog-4: #1b4b59;
+  --fog-5: #286072;
+  --fog-6: #93b4bd;
+  --fog-7: #abc5cc;
+  --fog-8: #c1d5da;
+  --fog-9: #d6e4e7;
+  --fog-10: #edf4f5;
+
+  --display: 'League Gothic Variable', 'Haettenschweiler', 'Impact', sans-serif;
+  --text: 'Schibsted Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --gutter: clamp(1rem, 2.5vw, 3rem);
+}
+
+html {
+  background: var(--black);
+  scrollbar-color: var(--fog-6) var(--black);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--black);
+  color: #fff;
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--fog-6);
+  color: #000;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), 1760px);
+  margin-inline: auto;
+}
+
+/* Links and buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: 1.375rem;
+  background: #fff;
+  color: #000;
+  font-weight: 650;
+}
+
+.button:hover {
+  background: var(--fog-6);
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: 2.5rem;
+}
+
+.hero-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  /* Dimmed along the top so the nav stays readable on the brightest frames. */
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), #000 24%, #000 62%, transparent 98%);
+}
+
+.nav {
+  position: absolute;
+  inset: 0.5rem 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.hero-name-wrap {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+}
+
+/*
+  Fitted to the column from the font's own widths: "HARSH VERMA" inks 3.87em and
+  "VERMA" 1.89em. The negative margin cancels the side bearing on the H.
+*/
+.hero-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05em;
+  margin-left: -0.031em;
+  font-family: var(--display);
+  font-size: calc(100cqw / 1.9);
+  font-weight: 400;
+  line-height: 0.76;
+  white-space: nowrap;
+}
+
+.hero-word {
+  display: flex;
+}
+
+.hero-letter {
+  display: block;
+  transform: scaleY(0);
+  transform-origin: 50% 98%;
+}
+
+.is-ready .hero-letter {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 45ms) forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.hero-intro {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-intro p {
+  max-width: 34ch;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* On small screens the name sits over the foot of the video, above the intro. */
+.hero {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-name-wrap {
+  order: 1;
+  margin-top: -24vw;
+}
+
+.hero-intro {
+  order: 2;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .hero-name {
+    flex-direction: row;
+    gap: 0.154em;
+    font-size: calc(100cqw / 3.88);
   }
 
-  body {
-    font-family: var(--font-display);
-    background-color: #000000;
-    color: #ffffff;
-    margin: 0;
-    padding: 0;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  .hero-name-wrap {
+    margin-top: -14vw;
+  }
+
+  .nav {
+    justify-content: flex-end;
+    gap: 2.25rem;
   }
 }
 
-.font-display {
-  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+@media (min-width: 900px) and (min-aspect-ratio: 11 / 10) {
+  .hero {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: max(100svh, 34rem);
+    padding-bottom: var(--gutter);
+  }
+
+  .hero-video {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: -1;
+    width: auto;
+    height: 100%;
+    max-width: 66vw;
+    mask-image:
+      linear-gradient(to right, transparent, #000 26%),
+      linear-gradient(to bottom, rgb(0 0 0 / 0.5), #000 24%);
+    mask-composite: intersect;
+  }
+
+  .nav {
+    position: relative;
+    inset: auto;
+    padding-top: 1rem;
+  }
+
+  .hero-intro {
+    order: 0;
+    align-self: center;
+    margin-block: 1.5rem;
+  }
+
+  .hero-intro p {
+    max-width: 25ch;
+    font-size: clamp(1.375rem, 1.9vw, 2.125rem);
+    line-height: 1.3;
+  }
+
+  .hero-name-wrap {
+    margin-top: 0;
+  }
 }
 
-.font-mono {
-  font-family: 'JetBrains Mono', monospace;
+/* Bands */
+
+.band {
+  padding-block: clamp(3.5rem, 7vw, 7.5rem);
 }
 
-/* 00PIUM Stretched Brutalist Typography */
-.music-stretch {
-  transform: scaleY(1.2);
-  display: inline-block;
-  transform-origin: center;
+.band-stealth { background: var(--fog-1); }
+.band-hiredue { background: var(--fog-2); }
+.band-iit { background: var(--fog-3); }
+.band-inventory { background: var(--fog-4); }
+.band-risk { background: var(--fog-5); }
+.band-unboxed { background: var(--fog-6); }
+.band-juds { background: var(--fog-7); }
+.band-ieee { background: var(--fog-8); }
+.band-background { background: var(--fog-9); }
+.band-contact { background: var(--fog-10); }
+
+.band-unboxed,
+.band-juds,
+.band-ieee,
+.band-background,
+.band-contact {
+  color: #000;
 }
 
-.music-stretch-lg {
-  transform: scaleY(1.25);
-  display: inline-block;
-  transform-origin: center;
+.group-title {
+  margin-bottom: clamp(2.5rem, 5vw, 5rem);
+  font-family: var(--display);
+  font-size: clamp(2.75rem, 4.5vw, 5rem);
+  font-weight: 400;
+  line-height: 0.9;
 }
 
-.music-stretch-sm {
-  transform: scaleY(1.15);
-  display: inline-block;
-  transform-origin: center;
+.band-grid {
+  display: grid;
+  gap: 2rem;
 }
 
-/* Gallery Card Physics */
-.bp-card {
-  will-change: transform;
+.figure {
+  --figure-size: clamp(6rem, 38vw, 15rem);
+}
+
+.figure-value {
+  display: block;
+  margin-left: -0.025em;
+  font-family: var(--display);
+  font-size: var(--figure-size);
+  line-height: 0.78;
+  white-space: nowrap;
+}
+
+/* The stealth startup has no figure to show, so its slot is struck out like a redacted line. */
+.figure-covered {
+  position: relative;
+  width: fit-content;
+}
+
+.figure-covered::after {
+  content: '';
+  position: absolute;
+  inset: 34% -0.04em 34% 0.025em;
+  background: var(--fog-6);
+}
+
+.figure-label {
+  display: block;
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.band-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.band-heading img {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+}
+
+.band h3 {
+  font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.band-role {
+  margin-top: 0.625rem;
+  font-weight: 600;
+}
+
+.band-role span {
+  display: block;
+  font-weight: 400;
+}
+
+.band-summary {
+  max-width: 56ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 1.35vw, 1.375rem);
+  text-wrap: pretty;
+}
+
+.band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-top: 1rem;
+}
+
+.details {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+}
+
+.details.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.details-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.details ul {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 60ch;
+  padding: 1rem 0 0 1.125rem;
+  list-style: square;
+}
+
+.details-tools {
+  max-width: 60ch;
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .band-grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: clamp(2rem, 4vw, 5rem);
+    align-items: start;
+  }
+
+  .figure {
+    --figure-size: clamp(10rem, 17vw, 20rem);
+  }
+
+  .is-feature .band-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .is-feature .figure {
+    --figure-size: clamp(17rem, 33vw, 38rem);
+  }
+}
+
+@media (max-width: 899px) {
+  .is-feature .figure {
+    --figure-size: 56vw;
+  }
+}
+
+/* Background */
+
+.background-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.awards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.awards strong {
+  display: block;
+  font-weight: 700;
+}
+
+.toolkit {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.toolkit dt {
+  font-weight: 700;
+}
+
+.toolkit dd {
+  max-width: 48ch;
+  text-wrap: pretty;
+}
+
+@media (min-width: 900px) {
+  .background-grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: clamp(2rem, 4vw, 5rem);
+  }
+}
+
+/* Contact */
+
+.band-contact {
+  padding-bottom: 2rem;
+}
+
+.band-contact .wrap {
+  container-type: inline-size;
+}
+
+/* The address inks 7.57em, so this fills the column edge to edge like the name does. */
+.email {
+  display: block;
+  margin-left: -0.016em;
+  font-family: var(--display);
+  font-size: calc(100cqw / 7.59);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.email:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.12em;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 700px) {
+  .contact-top {
+    margin-left: auto;
+  }
+}
+
+/* Motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bp-card {
-    will-change: auto;
+  .hero-letter {
+    transform: none;
   }
-}
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: #000000;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #ffffff;
+  .is-ready .hero-letter {
+    animation: none;
+  }
+
+  .details {
+    transition: none;
+  }
 }

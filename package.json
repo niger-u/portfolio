@@ -9,11 +9,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/league-gothic": "^6.0.1",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
     "@gsap/react": "^2.1.1",
     "clsx": "^2.1.1",
     "gsap": "^3.12.7",
     "lucide-react": "^1.16.0",
-    "motion": "^12.4.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwind-merge": "^3.0.1"
