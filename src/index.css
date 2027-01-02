@@ -598,20 +598,60 @@ body {
   }
 }
 
-/* Music player: Spotify's embed, 80px tall with its own 12px corners. */
+/* Music player */
 
 .player {
   position: fixed;
   bottom: 1rem;
   left: 1rem;
   z-index: 10;
-  width: min(100vw - 2rem, 21rem);
-  height: 80px;
-  border-radius: 12px;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem;
+  border-radius: 999px;
+  background: var(--black);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3);
   visibility: hidden;
   transform: translateY(calc(100% + 1rem));
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+}
+
+.pill-cover {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.pill-title {
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pill-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-right: 0.25rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .pill-button:hover {
+    border-color: var(--red);
+    background: var(--red);
+  }
 }
 
 .player.is-shown {
@@ -820,6 +860,20 @@ body {
     .figure-label {
       translate: 0 var(--drop, 0);
       transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  .pill-cover {
+    animation: spin 4s linear infinite paused;
+  }
+
+  .is-playing .pill-cover {
+    animation-play-state: running;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
     }
   }
 
