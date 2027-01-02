@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { GROUPS, PROFILE } from '../data/portfolio';
+import { PROFILE } from '../data/portfolio';
 
 const DISPLAY_FONT = '1em "League Gothic Variable"';
 
@@ -24,15 +24,22 @@ export const Hero: React.FC<HeroProps> = ({ onEnter }) => {
     };
   }, []);
 
-  // Runs only while the hero is on screen, so it doesn't slow down the rest of the page.
+  // Runs only until the work covers the hero, so it doesn't slow down the rest of the page.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    });
+    const main = document.querySelector('main');
+    if (!video || !main || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const atTop = new Map<Element, boolean>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => atTop.set(entry.target, entry.isIntersecting));
+        if (atTop.get(video) && !atTop.get(main)) video.play().catch(() => {});
+        else video.pause();
+      },
+      { rootMargin: '0px 0px -90% 0px' }
+    );
     observer.observe(video);
+    observer.observe(main);
     return () => observer.disconnect();
   }, []);
 
@@ -48,19 +55,10 @@ export const Hero: React.FC<HeroProps> = ({ onEnter }) => {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden="true"
         tabIndex={-1}
       />
-
-      <nav className="wrap nav" aria-label="Sections">
-        {GROUPS.map((group) => (
-          <a key={group.id} href={`#${group.id}`}>
-            {group.title}
-          </a>
-        ))}
-        <a href="#contact">Contact</a>
-      </nav>
 
       <div className="wrap hero-intro">
         <p>

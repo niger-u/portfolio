@@ -6,6 +6,8 @@ export interface Entry {
   /** The one thing worth showing at full size: a result, or a picture of the work. */
   figure: string | { src: string; alt: string; width: number; height: number };
   figureLabel?: string;
+  /** How the figure arrives, when its meaning suggests something better than the plain rise. */
+  motion?: 'lines' | 'fill' | 'timer' | 'slices' | 'spell';
   summary: string;
   details?: string[];
   tools?: string[];
@@ -82,6 +84,7 @@ export const GROUPS: Group[] = [
         role: 'Research intern, supply chain and data',
         dates: 'November 2026 to now',
         figure: '3K+',
+        motion: 'lines',
         figureLabel: 'lines of Python in one pipeline',
         summary:
           'Built the pipeline that pulls clean data out of messy SEBI filings, for a paper on supply chain resilience.',
@@ -138,6 +141,7 @@ export const GROUPS: Group[] = [
         role: 'Creator',
         dates: '2026',
         figure: '93.75%',
+        motion: 'fill',
         figureLabel: 'target service level',
         summary:
           'Works out how much stock to hold across 27 regions, using 100,000+ e-commerce records to weigh the cost of running out against the cost of storage.',
@@ -154,6 +158,7 @@ export const GROUPS: Group[] = [
         role: 'Creator',
         dates: '2026',
         figure: '<800ms',
+        motion: 'timer',
         figureLabel: 'to send a Slack alert',
         summary:
           'Reads 120+ live weather and route feeds a day, and sends a warning on Slack before bad weather turns into empty shelves.',
@@ -194,6 +199,7 @@ export const GROUPS: Group[] = [
         role: 'Treasurer',
         dates: 'July 2025 to now',
         figure: '7',
+        motion: 'slices',
         figureLabel: 'sponsors closed for JUMUN',
         summary:
           'I look after the society’s money: budgets of up to ₹10,00,000, plus ₹30,000+ in brand sponsorship for JUMUN.',
@@ -230,6 +236,7 @@ export const GROUPS: Group[] = [
         role: 'Educator',
         dates: 'September 2026 to now',
         figure: 'ENGLISH',
+        motion: 'spell',
         figureLabel: 'taught to rural students',
         summary:
           'Selected for a competitive fellowship to teach rural students spoken English and the basics of communication.',

@@ -3,7 +3,7 @@ import { EDUCATION, TOOLKIT } from '../data/portfolio';
 import { Rise } from './Rise';
 
 export const Background: React.FC = () => (
-  <section className="band band-background" aria-labelledby="background-title">
+  <section id="background" className="band band-background" aria-labelledby="background-title">
     <div className="wrap">
       <h2 id="background-title" className="group-title">
         <Rise text="Background" />
