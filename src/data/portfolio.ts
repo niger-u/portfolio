@@ -35,7 +35,7 @@ export const PROFILE = {
 /** What the music player switches to in each section, by section id. */
 export const TRACKS: Record<string, string> = {
   work: 'spotify:track:4IO2X2YoXoUMv0M2rwomLC', // Long Time (Intro)
-  builds: 'spotify:track:08dz3ygXyFur6bL7Au8u8J', // Over
+  projects: 'spotify:track:08dz3ygXyFur6bL7Au8u8J', // Over
   leadership: 'spotify:track:2cjhSZd6uZIrp4ddxvvBdn', // BACKR00MS
 };
 
@@ -132,9 +132,32 @@ export const GROUPS: Group[] = [
     ],
   },
   {
-    id: 'builds',
-    title: 'Builds',
+    id: 'projects',
+    title: 'Projects',
     entries: [
+      {
+        id: 'potashback',
+        name: 'PotashBack',
+        role: 'Research project and interactive website',
+        dates: 'In progress, lab testing planned for January 2027',
+        figure: {
+          src: './potashback.webp',
+          alt: 'PotashBack project preview',
+          width: 840,
+          height: 600,
+        },
+        summary:
+          'Mushroom growers soak rice straw, then drain it. The water they drain holds potash, a fertiliser. PotashBack studies a simple two-tub way to save it.',
+        details: [
+          'Straw soaks first in used water, then in clean water. The used water goes on a field and the straw goes to the mushrooms.',
+          'Predicts that two 3-hour soaks save about 75% of the potash, against about 56% for one 12-hour soak with the same water. Not lab tested yet.',
+          'Set the formula with 15 published washes of wheat straw. It came within 7 percentage points on three published results it was not set with.',
+          'Built a website where visitors can try the formula and turn a salt meter reading into an estimate of the potash in a tub.',
+          'Selected by my university for the AIU Anveshan East Zone research convention, February 2027.',
+        ],
+        tools: ['JavaScript', 'Python', 'NumPy', 'SciPy', 'pandas', 'Blender', 'AI assistance (Claude)'],
+        links: [{ href: 'https://github.com/niger-u/PotashBack', label: 'PotashBack on GitHub' }],
+      },
       {
         id: 'inventory',
         name: 'Predictive inventory engine',

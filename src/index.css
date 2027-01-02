@@ -13,12 +13,13 @@
   --fog-5: #174251;
   --fog-6: #1e5162;
   --fog-7: #286072;
-  --fog-8: #93b4bd;
-  --fog-9: #a5c1c8;
-  --fog-10: #b6ced4;
-  --fog-11: #c7d9de;
-  --fog-12: #d9e6e9;
-  --fog-13: #edf4f5;
+  --fog-8: #336f82;
+  --fog-9: #93b4bd;
+  --fog-10: #a5c1c8;
+  --fog-11: #b6ced4;
+  --fog-12: #c7d9de;
+  --fog-13: #d9e6e9;
+  --fog-14: #edf4f5;
 
   --display: 'League Gothic Variable', 'Haettenschweiler', 'Impact', sans-serif;
   --text: 'Schibsted Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
@@ -31,7 +32,7 @@ html {
   /* Sections land just under the fixed nav, and keyboard focus never ends up behind it. */
   scroll-padding-top: var(--nav-height);
   background: var(--black);
-  scrollbar-color: var(--fog-8) var(--black);
+  scrollbar-color: var(--fog-9) var(--black);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -46,7 +47,7 @@ body {
 }
 
 ::selection {
-  background: var(--fog-8);
+  background: var(--fog-9);
   color: #000;
 }
 
@@ -75,12 +76,12 @@ body {
 
 @media (hover: hover) {
   .button:hover {
-    background: var(--fog-8);
+    background: var(--fog-9);
   }
 }
 
 .button:active {
-  background: var(--fog-8);
+  background: var(--fog-9);
 }
 
 .text-button {
@@ -319,14 +320,15 @@ body {
 .band-iim { background: var(--fog-3); }
 .band-iit { background: var(--fog-4); }
 .band-hiredue { background: var(--fog-5); }
-.band-inventory { background: var(--fog-6); }
-.band-risk { background: var(--fog-7); }
-.band-unboxed { background: var(--fog-8); }
-.band-juds { background: var(--fog-9); }
-.band-ieee { background: var(--fog-10); }
-.band-pukaar { background: var(--fog-11); }
-.band-background { background: var(--fog-12); }
-.band-contact { background: var(--fog-13); }
+.band-potashback { background: var(--fog-6); }
+.band-inventory { background: var(--fog-7); }
+.band-risk { background: var(--fog-8); }
+.band-unboxed { background: var(--fog-9); }
+.band-juds { background: var(--fog-10); }
+.band-ieee { background: var(--fog-11); }
+.band-pukaar { background: var(--fog-12); }
+.band-background { background: var(--fog-13); }
+.band-contact { background: var(--fog-14); }
 
 .band-unboxed,
 .band-juds,
@@ -937,7 +939,7 @@ body {
       position: absolute;
       inset: 0 50% 0 0;
       z-index: 1;
-      background: var(--fog-7);
+      background: var(--fog-8);
       pointer-events: none;
       transform: scaleX(0);
       transform-origin: 0 50%;
