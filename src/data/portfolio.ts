@@ -288,7 +288,7 @@ export const EDUCATION = {
   school: 'Jadavpur University',
   degree: 'B.E. in Chemical Engineering, 2024 to 2028',
   awards: [
-    { place: 'Zonal qualifier, AIU Anveshan 2026', what: '' },
+    { place: 'Selected for AIU Anveshan, East Zone', what: 'Research convention, February 2027' },
     { place: '2nd place, AICSSYC 2025', what: 'National Student Tech Congress startup pitch' },
     { place: '2nd place, SRIJAN 2025', what: 'Entropy technical competition' },
   ],
