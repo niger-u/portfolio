@@ -1,25 +1,12 @@
 @import "tailwindcss";
 
 /*
-  The palette is sampled from the hero footage: true black, then the petrol fog
-  behind the figures, getting lighter with every band until the page is nearly white.
+  Black and white, with one red. The red fills a single band, the 40K+ community,
+  and otherwise only answers the visitor: hovering, selecting, copying.
 */
 :root {
   --black: #000;
-  --fog-1: #071519;
-  --fog-2: #0a1d23;
-  --fog-3: #0d262e;
-  --fog-4: #123440;
-  --fog-5: #174251;
-  --fog-6: #1e5162;
-  --fog-7: #286072;
-  --fog-8: #336f82;
-  --fog-9: #93b4bd;
-  --fog-10: #a5c1c8;
-  --fog-11: #b6ced4;
-  --fog-12: #c7d9de;
-  --fog-13: #d9e6e9;
-  --fog-14: #edf4f5;
+  --red: #c8001a;
 
   --display: 'League Gothic Variable', 'Haettenschweiler', 'Impact', sans-serif;
   --text: 'Schibsted Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
@@ -32,7 +19,7 @@ html {
   /* Sections land just under the fixed nav, and keyboard focus never ends up behind it. */
   scroll-padding-top: var(--nav-height);
   background: var(--black);
-  scrollbar-color: var(--fog-9) var(--black);
+  scrollbar-color: #fff var(--black);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -47,8 +34,8 @@ body {
 }
 
 ::selection {
-  background: var(--fog-9);
-  color: #000;
+  background: var(--red);
+  color: #fff;
 }
 
 :focus-visible {
@@ -76,12 +63,14 @@ body {
 
 @media (hover: hover) {
   .button:hover {
-    background: var(--fog-9);
+    background: var(--red);
+    color: #fff;
   }
 }
 
 .button:active {
-  background: var(--fog-9);
+  background: var(--red);
+  color: #fff;
 }
 
 .text-button {
@@ -115,6 +104,7 @@ body {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
+  filter: grayscale(1) contrast(1.12);
   /* Dimmed along the top so the nav stays readable on the brightest frames. */
   mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), #000 24%, #000 62%, transparent 98%);
 }
@@ -253,6 +243,15 @@ body {
   }
 }
 
+/* Phones on their side: a square video would push the name below the first screen. */
+@media (min-width: 600px) and (max-width: 899px) and (orientation: landscape) {
+  .hero-video {
+    height: 84svh;
+    aspect-ratio: auto;
+    object-position: 50% 30%;
+  }
+}
+
 @media (min-width: 900px) and (min-aspect-ratio: 11 / 10) {
   .hero {
     display: grid;
@@ -312,30 +311,17 @@ body {
 /* Bands */
 
 .band {
+  /* Solid, because the work slides up over the hero. */
+  background: var(--black);
   padding-block: clamp(3.5rem, 7vw, 7.5rem);
 }
 
-.band-atlas { background: var(--fog-1); }
-.band-chyral { background: var(--fog-2); }
-.band-iim { background: var(--fog-3); }
-.band-iit { background: var(--fog-4); }
-.band-hiredue { background: var(--fog-5); }
-.band-potashback { background: var(--fog-6); }
-.band-inventory { background: var(--fog-7); }
-.band-risk { background: var(--fog-8); }
-.band-unboxed { background: var(--fog-9); }
-.band-juds { background: var(--fog-10); }
-.band-ieee { background: var(--fog-11); }
-.band-pukaar { background: var(--fog-12); }
-.band-background { background: var(--fog-13); }
-.band-contact { background: var(--fog-14); }
+/* White text on red, with the figure in black. */
+.band-unboxed {
+  background: var(--red);
+}
 
-.band-unboxed,
-.band-juds,
-.band-ieee,
-.band-pukaar,
-.band-background,
-.band-contact {
+.band-unboxed .figure-value {
   color: #000;
 }
 
@@ -393,6 +379,7 @@ body {
   width: 4.5rem;
   height: 4.5rem;
   object-fit: cover;
+  filter: grayscale(1);
 }
 
 .band h3 {
@@ -570,7 +557,7 @@ body {
   text-underline-offset: 0.12em;
 }
 
-/* Copying the address selects it: a second copy, white on black, wiped in over the first. */
+/* Copying the address selects it: a second copy, white on red, wiped in over the first. */
 .email .rise-letter {
   position: relative;
 }
@@ -579,7 +566,7 @@ body {
   position: absolute;
   inset: -0.06em 0;
   padding-top: 0.06em;
-  background: #000;
+  background: var(--red);
   color: #fff;
   clip-path: inset(0 100% 0 0);
   pointer-events: none;
@@ -942,7 +929,7 @@ body {
       }
     }
 
-    /* The one hard jump from dark to light opens from the middle like doors. */
+    /* The red band opens from the middle like doors. */
     .band-unboxed {
       position: relative;
       view-timeline: --doors block;
@@ -954,7 +941,7 @@ body {
       position: absolute;
       inset: 0 50% 0 0;
       z-index: 1;
-      background: var(--fog-8);
+      background: var(--black);
       pointer-events: none;
       transform: scaleX(0);
       transform-origin: 0 50%;
