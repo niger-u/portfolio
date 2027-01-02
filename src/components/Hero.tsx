@@ -3,12 +3,7 @@ import { PROFILE } from '../data/portfolio';
 
 const DISPLAY_FONT = '1em "League Gothic Variable"';
 
-interface HeroProps {
-  /** Called when the visitor enters through the main button, which starts the music. */
-  onEnter: () => void;
-}
-
-export const Hero: React.FC<HeroProps> = ({ onEnter }) => {
+export const Hero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -66,7 +61,7 @@ export const Hero: React.FC<HeroProps> = ({ onEnter }) => {
           <span className="whitespace-nowrap">open-source</span> dev tool.
         </p>
         <div className="hero-actions">
-          <a className="button" href="#work" onClick={onEnter}>
+          <a className="button" href="#work">
             See the work
           </a>
           <span>with music on</span>

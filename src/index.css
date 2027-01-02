@@ -632,6 +632,21 @@ body {
   transform: none;
 }
 
+/* Sits under the nav on the hero, clear of the name and the button. */
+.player.is-shown.is-on-hero {
+  transform: translateY(calc(100% + var(--nav-height) + 2rem - 100svh));
+}
+
+/* The text is on the left on wide screens and can reach the top, so go to the right. */
+@media (min-width: 900px) {
+  .player.is-shown.is-on-hero {
+    transform: translate(
+      calc(100vw - 100% - 3rem),
+      calc(100% + var(--nav-height) + 2rem - 100svh)
+    );
+  }
+}
+
 /* Motion: display type grows from its baseline, once, as it arrives. */
 
 .rise-letter {

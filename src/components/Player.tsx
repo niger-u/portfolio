@@ -1,4 +1,4 @@
-import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { TRACKS } from '../data/portfolio';
 
 interface PlaybackEvent {
@@ -42,12 +42,11 @@ const loadApi = () =>
 
 const SECTIONS = Object.keys(TRACKS);
 
-export interface PlayerHandle {
-  play(): void;
-}
-
-/** Spotify's own player, switched to the track that belongs to the section on screen. */
-export const Player: React.FC<{ ref?: React.Ref<PlayerHandle> }> = ({ ref }) => {
+/**
+ * Spotify's own player, switched to the track that belongs to the section on screen.
+ * Browsers allow no sound before a click, so the first one anywhere on the page starts it.
+ */
+export const Player: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<SpotifyController | null>(null);
   const loadedRef = useRef(TRACKS[SECTIONS[0]]);
@@ -57,6 +56,7 @@ export const Player: React.FC<{ ref?: React.Ref<PlayerHandle> }> = ({ ref }) => 
   const [pastHero, setPastHero] = useState(false);
   const [pageLoaded, setPageLoaded] = useState(document.readyState === 'complete');
   const [ready, setReady] = useState(false);
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -100,6 +100,7 @@ export const Player: React.FC<{ ref?: React.Ref<PlayerHandle> }> = ({ ref }) => 
               const { duration, isPaused, position } = data;
               // Zero means the track is still loading, which says nothing about what was pressed.
               if (position === 0) return;
+              setStarted(true);
               if (duration > 0 && position >= duration) {
                 // Loop, including the short previews that logged-out visitors get.
                 if (wantsMusicRef.current) controller.playFromStart();
@@ -141,17 +142,27 @@ export const Player: React.FC<{ ref?: React.Ref<PlayerHandle> }> = ({ ref }) => 
     return () => window.clearTimeout(timeout);
   }, [section, ready]);
 
-  useImperativeHandle(ref, () => ({
-    play() {
+  useEffect(() => {
+    if (started) return;
+    const onClick = (event: MouseEvent) => {
+      // A link that opens another tab would leave music playing behind it.
+      if ((event.target as Element).closest('a[target="_blank"]')) return;
       wantsMusicRef.current = true;
+      setStarted(true);
       if (ready) controllerRef.current?.play();
-    },
-  }));
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [started, ready]);
 
-  const shown = ready && pastHero;
+  // Spotify's player has to stay in view while its music plays, on the hero too.
+  const shown = ready && (pastHero || started);
+  const className = ['player', shown && 'is-shown', !pastHero && 'is-on-hero']
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <aside className={shown ? 'player is-shown' : 'player'} aria-label="Music" inert={!shown}>
+    <aside className={className} aria-label="Music" inert={!shown}>
       <div ref={mountRef} />
     </aside>
   );

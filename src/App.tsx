@@ -1,15 +1,13 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Background } from './components/Background';
 import { Band } from './components/Band';
 import { Contact } from './components/Contact';
 import { Hero } from './components/Hero';
 import { Nav } from './components/Nav';
-import { Player, type PlayerHandle } from './components/Player';
+import { Player } from './components/Player';
 import { GROUPS } from './data/portfolio';
 
 export const App: React.FC = () => {
-  const playerRef = useRef<PlayerHandle>(null);
-
   return (
     <div id="top">
       <Nav />
@@ -25,7 +23,7 @@ export const App: React.FC = () => {
           }
         }}
       >
-        <Hero onEnter={() => playerRef.current?.play()} />
+        <Hero />
       </div>
       <main>
         {GROUPS.map((group) => (
@@ -38,7 +36,7 @@ export const App: React.FC = () => {
         <Background />
       </main>
       <Contact />
-      <Player ref={playerRef} />
+      <Player />
     </div>
   );
 };
